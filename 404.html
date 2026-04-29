@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 — Lost without a backup</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --bg: #0A0A0A; --text: #F0F0F0; --dim: #666; --red: #FF3333; }
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Outfit', sans-serif; background: var(--bg); color: var(--text); display: flex; align-items: center; justify-content: center; min-height: 100vh; text-align: center; padding: 2rem; -webkit-font-smoothing: antialiased; }
+        .tag { font-family: 'Space Mono', monospace; font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--red); margin-bottom: 1.5rem; }
+        h1 { font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 900; text-transform: uppercase; margin-bottom: 1rem; }
+        p { color: var(--dim); font-size: 0.95rem; margin-bottom: 2rem; }
+        a { font-family: 'Space Mono', monospace; font-size: 0.78rem; color: var(--red); text-decoration: none; border: 2px solid var(--red); padding: 0.6rem 1.4rem; border-radius: 8px; font-weight: 700; transition: all 0.25s ease; }
+        a:hover { background: rgba(255, 51, 51, 0.1); }
+    </style>
+</head>
+<body>
+    <div>
+        <div class="tag">404 — Page not found</div>
+        <h1>This page is gone.<br>Just like your data<br>without a backup.</h1>
+        <p>At least this is recoverable.</p>
+        <a href="/">← Back home</a>
+    </div>
+</body>
+</html>

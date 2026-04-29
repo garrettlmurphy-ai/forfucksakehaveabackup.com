@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For F*ck's Sake, Have a Backup</title>
+    <meta name="description" content="You know you need a backup. Stop putting it off. Let us help you protect your data before it's too late.">
+    <link rel="canonical" href="https://forfucksakehaveabackup.com">
+
+    <meta property="og:title" content="For F*ck's Sake, Have a Backup">
+    <meta property="og:description" content="You know you need a backup. Stop putting it off.">
+    <meta property="og:url" content="https://forfucksakehaveabackup.com">
+    <meta property="og:type" content="website">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #0A0A0A;
+            --bg-card: #111111;
+            --bg-card-hover: #1A1A1A;
+            --red: #FF3333;
+            --red-dim: rgba(255, 51, 51, 0.08);
+            --red-glow: rgba(255, 51, 51, 0.15);
+            --green: #33FF99;
+            --green-dim: rgba(51, 255, 153, 0.08);
+            --yellow: #FFD033;
+            --text: #F0F0F0;
+            --text-mid: #AAAAAA;
+            --text-dim: #666666;
+            --border: rgba(255, 255, 255, 0.06);
+            --display: 'Outfit', sans-serif;
+            --mono: 'Space Mono', monospace;
+        }
+
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: var(--display);
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        /* ── Noise ── */
+        body::after {
+            content: '';
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+            z-index: 9999;
+        }
+
+        .wrapper {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* ── Hero ── */
+        .hero {
+            min-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 4rem 0;
+            opacity: 0;
+            animation: fadeIn 0.6s ease forwards;
+        }
+
+        .hero-tag {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--red);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .hero-tag .pulse {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--red);
+            animation: pulse 2s ease infinite;
+        }
+
+        h1 {
+            font-family: var(--display);
+            font-size: clamp(3rem, 9vw, 5.5rem);
+            font-weight: 900;
+            line-height: 0.95;
+            letter-spacing: -0.03em;
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+        }
+
+        h1 .accent { color: var(--red); }
+
+        .hero-sub {
+            font-size: 1.2rem;
+            font-weight: 300;
+            color: var(--text-mid);
+            max-width: 520px;
+            line-height: 1.7;
+        }
+
+        /* ── Stats strip ── */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1px;
+            background: var(--border);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 4rem 0;
+            opacity: 0;
+            animation: fadeIn 0.6s ease 0.2s forwards;
+        }
+
+        .stat {
+            background: var(--bg-card);
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-family: var(--mono);
+            font-size: clamp(1.5rem, 4vw, 2.2rem);
+            font-weight: 700;
+            color: var(--red);
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.78rem;
+            color: var(--text-dim);
+            line-height: 1.4;
+        }
+
+        /* ── Scenarios ── */
+        .scenarios {
+            margin: 4rem 0;
+            opacity: 0;
+            animation: fadeIn 0.6s ease 0.35s forwards;
+        }
+
+        .section-head {
+            font-family: var(--mono);
+            font-size: 0.7rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--text-dim);
+            margin-bottom: 1.5rem;
+        }
+
+        .scenario-list {
+            display: grid;
+            gap: 0.75rem;
+        }
+
+        .scenario {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.25rem 1.5rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            transition: border-color 0.25s ease, background 0.25s ease;
+        }
+
+        .scenario:hover {
+            border-color: var(--red-glow);
+            background: var(--bg-card-hover);
+        }
+
+        .scenario-icon {
+            font-size: 1.3rem;
+            flex-shrink: 0;
+            margin-top: 0.1rem;
+        }
+
+        .scenario-text {
+            font-size: 0.95rem;
+            color: var(--text-mid);
+            line-height: 1.6;
+        }
+
+        .scenario-text strong {
+            color: var(--text);
+            font-weight: 600;
+        }
+
+        /* ── What we do ── */
+        .services {
+            margin: 4rem 0;
+            opacity: 0;
+            animation: fadeIn 0.6s ease 0.5s forwards;
+        }
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.75rem;
+        }
+
+        @media (max-width: 560px) {
+            .service-grid { grid-template-columns: 1fr; }
+            .stats { grid-template-columns: 1fr; }
+        }
+
+        .service {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.5rem;
+            transition: border-color 0.25s ease;
+        }
+
+        .service:hover { border-color: rgba(51, 255, 153, 0.15); }
+
+        .service-icon {
+            font-size: 1.4rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .service-title {
+            font-weight: 700;
+            font-size: 0.95rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .service-desc {
+            font-size: 0.82rem;
+            color: var(--text-dim);
+            line-height: 1.6;
+        }
+
+        /* ── CTA ── */
+        .cta-section {
+            margin: 5rem 0 4rem;
+            text-align: center;
+            opacity: 0;
+            animation: fadeIn 0.6s ease 0.65s forwards;
+        }
+
+        .cta-heading {
+            font-size: clamp(1.6rem, 4vw, 2.4rem);
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: -0.02em;
+            margin-bottom: 1rem;
+        }
+
+        .cta-sub {
+            font-size: 1rem;
+            color: var(--text-mid);
+            font-weight: 300;
+            margin-bottom: 2rem;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.85rem 2rem;
+            border-radius: 8px;
+            font-family: var(--mono);
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-decoration: none;
+            letter-spacing: 0.04em;
+            transition: all 0.25s ease;
+        }
+
+        .btn-primary {
+            background: var(--red);
+            color: #fff;
+            border: 2px solid var(--red);
+        }
+
+        .btn-primary:hover {
+            background: #E62E2E;
+            box-shadow: 0 0 30px rgba(255, 51, 51, 0.25);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text);
+            border: 2px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--text-dim);
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        /* ── Footer ── */
+        footer {
+            padding: 3rem 0;
+            text-align: center;
+            border-top: 1px solid var(--border);
+            opacity: 0;
+            animation: fadeIn 0.6s ease 0.8s forwards;
+        }
+
+        .footer-brand {
+            font-family: var(--mono);
+            font-size: 0.72rem;
+            color: var(--text-dim);
+            letter-spacing: 0.06em;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-brand a {
+            color: var(--text-mid);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .footer-brand a:hover { color: var(--text); }
+
+        .footer-copy {
+            font-family: var(--mono);
+            font-size: 0.65rem;
+            color: var(--text-dim);
+        }
+
+        /* ── Animations ── */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="wrapper">
+
+        <!-- ── Hero ── -->
+        <section class="hero">
+            <div class="hero-tag">
+                <span class="pulse"></span>
+                This is your sign
+            </div>
+            <h1>For f*ck's sake,<br><span class="accent">have a backup.</span></h1>
+            <p class="hero-sub">
+                Ransomware doesn't care about your deadline. Hardware fails without warning. That "it won't happen to me" attitude? It's already happened to someone exactly like you.
+            </p>
+        </section>
+
+        <!-- ── Stats ── -->
+        <div class="stats">
+            <div class="stat">
+                <div class="stat-number">60%</div>
+                <div class="stat-label">of SMBs that lose data<br>shut down within 6 months</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">1 in 5</div>
+                <div class="stat-label">businesses experience<br>a data loss event yearly</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">$4.5M</div>
+                <div class="stat-label">average cost of<br>a data breach in 2024</div>
+            </div>
+        </div>
+
+        <!-- ── Scenarios ── -->
+        <section class="scenarios">
+            <div class="section-head">Sound familiar?</div>
+            <div class="scenario-list">
+                <div class="scenario">
+                    <span class="scenario-icon">💀</span>
+                    <p class="scenario-text"><strong>Ransomware hit your server.</strong> Files encrypted. Attackers want €50k in Bitcoin. Your last backup was… when exactly?</p>
+                </div>
+                <div class="scenario">
+                    <span class="scenario-icon">🔥</span>
+                    <p class="scenario-text"><strong>Someone deleted the shared drive.</strong> 4 years of client files, proposals, and contracts. Gone. "I thought IT had backups."</p>
+                </div>
+                <div class="scenario">
+                    <span class="scenario-icon">☠️</span>
+                    <p class="scenario-text"><strong>The laptop was stolen.</strong> No device encryption. No cloud sync. The only copy of everything was on that machine.</p>
+                </div>
+                <div class="scenario">
+                    <span class="scenario-icon">🤦</span>
+                    <p class="scenario-text"><strong>Microsoft 365 doesn't back itself up.</strong> Deleted emails, wiped OneDrive files, corrupted SharePoint sites — Microsoft's retention policies are not a backup strategy.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ── Services ── -->
+        <section class="services">
+            <div class="section-head">We fix this</div>
+            <div class="service-grid">
+                <div class="service">
+                    <div class="service-icon">☁️</div>
+                    <div class="service-title">Microsoft 365 Backup</div>
+                    <p class="service-desc">Full protection for Exchange, OneDrive, SharePoint, and Teams. Automated. Encrypted. Recoverable.</p>
+                </div>
+                <div class="service">
+                    <div class="service-icon">🖥️</div>
+                    <div class="service-title">Server & Endpoint Backup</div>
+                    <p class="service-desc">On-prem servers, laptops, workstations — image-level and file-level backup with offsite replication.</p>
+                </div>
+                <div class="service">
+                    <div class="service-icon">🔐</div>
+                    <div class="service-title">Disaster Recovery</div>
+                    <p class="service-desc">Tested recovery plans with defined RTOs and RPOs. Not just backup — actual recovery you can rely on.</p>
+                </div>
+                <div class="service">
+                    <div class="service-icon">📊</div>
+                    <div class="service-title">Backup Monitoring</div>
+                    <p class="service-desc">24/7 monitoring, alerting, and reporting. We know if a backup fails before you do.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ── CTA ── -->
+        <section class="cta-section">
+            <div class="cta-heading">Stop gambling with your data.</div>
+            <p class="cta-sub">Get a free backup audit. We'll tell you exactly where you're exposed.</p>
+            <div class="cta-buttons">
+                <a href="mailto:garrett@247tech.cloud?subject=Backup%20Audit%20Request" class="btn btn-primary">Get a Free Audit</a>
+                <a href="https://247tech.cloud" class="btn btn-secondary" target="_blank" rel="noopener">Visit 247Tech.cloud</a>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <div class="wrapper">
+            <div class="footer-brand">A public service announcement by <a href="https://247tech.cloud" target="_blank" rel="noopener">247Tech.cloud</a></div>
+            <div class="footer-copy">&copy; <script>document.write(new Date().getFullYear())</script> 247Tech.cloud — Limerick, Ireland</div>
+        </div>
+    </footer>
+
+</body>
+</html>
