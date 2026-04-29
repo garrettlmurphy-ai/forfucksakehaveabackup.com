@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>For F*ck's Sake, Have a Backup</title>
-    <meta name="description" content="You know you need a backup. Stop putting it off. Let us help you protect your data before it's too late.">
+    <title>For F*ck's Sake, Have a Backup — Microsoft 365 Backup</title>
+    <meta name="description" content="Microsoft tells you to back up your own Microsoft 365 data. Most businesses never do. Don't be one of them.">
     <link rel="canonical" href="https://forfucksakehaveabackup.com">
 
     <meta property="og:title" content="For F*ck's Sake, Have a Backup">
-    <meta property="og:description" content="You know you need a backup. Stop putting it off.">
+    <meta property="og:description" content="Microsoft tells you to back up your own Microsoft 365 data. Most businesses never do.">
     <meta property="og:url" content="https://forfucksakehaveabackup.com">
     <meta property="og:type" content="website">
 
@@ -27,6 +27,7 @@
             --green: #33FF99;
             --green-dim: rgba(51, 255, 153, 0.08);
             --yellow: #FFD033;
+            --blue: #4A9EFF;
             --text: #F0F0F0;
             --text-mid: #AAAAAA;
             --text-dim: #666666;
@@ -36,7 +37,6 @@
         }
 
         *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-
         html { scroll-behavior: smooth; }
 
         body {
@@ -48,7 +48,6 @@
             overflow-x: hidden;
         }
 
-        /* ── Noise ── */
         body::after {
             content: '';
             position: fixed;
@@ -59,11 +58,7 @@
             z-index: 9999;
         }
 
-        .wrapper {
-            max-width: 760px;
-            margin: 0 auto;
-            padding: 0 1.5rem;
-        }
+        .wrapper { max-width: 760px; margin: 0 auto; padding: 0 1.5rem; }
 
         /* ── Hero ── */
         .hero {
@@ -89,9 +84,7 @@
         }
 
         .hero-tag .pulse {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
+            width: 8px; height: 8px; border-radius: 50%;
             background: var(--red);
             animation: pulse 2s ease infinite;
         }
@@ -109,54 +102,46 @@
         h1 .accent { color: var(--red); }
 
         .hero-sub {
-            font-size: 1.2rem;
+            font-size: 1.15rem;
             font-weight: 300;
             color: var(--text-mid);
-            max-width: 520px;
+            max-width: 560px;
+            line-height: 1.75;
+        }
+
+        /* ── Microsoft quote ── */
+        .ms-quote {
+            margin: 4rem 0;
+            border-left: 3px solid var(--blue);
+            background: rgba(74, 158, 255, 0.04);
+            border-radius: 0 8px 8px 0;
+            padding: 1.75rem 2rem;
+            opacity: 0;
+            animation: fadeIn 0.6s ease 0.15s forwards;
+        }
+
+        .ms-quote blockquote {
+            font-size: 1rem;
+            font-style: italic;
+            color: var(--text-mid);
             line-height: 1.7;
+            margin-bottom: 1rem;
         }
 
-        /* ── Stats strip ── */
-        .stats {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 1px;
-            background: var(--border);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            overflow: hidden;
-            margin: 4rem 0;
-            opacity: 0;
-            animation: fadeIn 0.6s ease 0.2s forwards;
-        }
-
-        .stat {
-            background: var(--bg-card);
-            padding: 1.5rem;
-            text-align: center;
-        }
-
-        .stat-number {
+        .ms-quote .source {
             font-family: var(--mono);
-            font-size: clamp(1.5rem, 4vw, 2.2rem);
-            font-weight: 700;
-            color: var(--red);
-            line-height: 1;
-            margin-bottom: 0.5rem;
+            font-size: 0.72rem;
+            color: var(--blue);
+            letter-spacing: 0.04em;
         }
 
-        .stat-label {
-            font-size: 0.78rem;
-            color: var(--text-dim);
-            line-height: 1.4;
+        .ms-quote .source a {
+            color: var(--blue);
+            text-decoration: underline;
+            text-underline-offset: 2px;
         }
 
-        /* ── Scenarios ── */
-        .scenarios {
-            margin: 4rem 0;
-            opacity: 0;
-            animation: fadeIn 0.6s ease 0.35s forwards;
-        }
+        .ms-quote .source a:hover { opacity: 0.8; }
 
         .section-head {
             font-family: var(--mono);
@@ -167,10 +152,80 @@
             margin-bottom: 1.5rem;
         }
 
-        .scenario-list {
-            display: grid;
-            gap: 0.75rem;
+        section { margin-bottom: 4rem; }
+
+        /* ── Retention table ── */
+        .retention {
+            opacity: 0;
+            animation: fadeIn 0.6s ease 0.3s forwards;
         }
+
+        .retention p {
+            color: var(--text-mid);
+            font-size: 0.95rem;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .retention-grid {
+            display: grid;
+            gap: 1px;
+            background: var(--border);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .retention-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 1px;
+            background: var(--border);
+        }
+
+        .retention-row.header { font-weight: 700; }
+
+        .retention-cell {
+            background: var(--bg-card);
+            padding: 1rem 1.25rem;
+            font-size: 0.85rem;
+            color: var(--text-mid);
+        }
+
+        .retention-row.header .retention-cell {
+            color: var(--text);
+            font-family: var(--mono);
+            font-size: 0.72rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+
+        .retention-cell.warning { color: var(--red); font-weight: 600; }
+
+        @media (max-width: 560px) {
+            .retention-row { grid-template-columns: 1fr; }
+            .retention-row.header { display: none; }
+            .retention-cell::before {
+                display: block;
+                font-family: var(--mono);
+                font-size: 0.65rem;
+                text-transform: uppercase;
+                letter-spacing: 0.08em;
+                color: var(--text-dim);
+                margin-bottom: 0.3rem;
+            }
+            .retention-cell:nth-child(1)::before { content: 'Service'; }
+            .retention-cell:nth-child(2)::before { content: 'Retention'; }
+            .retention-cell:nth-child(3)::before { content: 'Then'; }
+        }
+
+        /* ── Scenarios ── */
+        .scenarios {
+            opacity: 0;
+            animation: fadeIn 0.6s ease 0.45s forwards;
+        }
+
+        .scenario-list { display: grid; gap: 0.75rem; }
 
         .scenario {
             background: var(--bg-card);
@@ -188,28 +243,22 @@
             background: var(--bg-card-hover);
         }
 
-        .scenario-icon {
-            font-size: 1.3rem;
-            flex-shrink: 0;
-            margin-top: 0.1rem;
-        }
+        .scenario-icon { font-size: 1.3rem; flex-shrink: 0; margin-top: 0.1rem; }
 
-        .scenario-text {
-            font-size: 0.95rem;
-            color: var(--text-mid);
-            line-height: 1.6;
-        }
+        .scenario-text { font-size: 0.95rem; color: var(--text-mid); line-height: 1.6; }
+        .scenario-text strong { color: var(--text); font-weight: 600; }
 
-        .scenario-text strong {
-            color: var(--text);
-            font-weight: 600;
-        }
-
-        /* ── What we do ── */
-        .services {
-            margin: 4rem 0;
+        /* ── Coverage ── */
+        .coverage {
             opacity: 0;
-            animation: fadeIn 0.6s ease 0.5s forwards;
+            animation: fadeIn 0.6s ease 0.6s forwards;
+        }
+
+        .coverage-intro {
+            color: var(--text-mid);
+            font-size: 0.95rem;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
         }
 
         .service-grid {
@@ -218,10 +267,7 @@
             gap: 0.75rem;
         }
 
-        @media (max-width: 560px) {
-            .service-grid { grid-template-columns: 1fr; }
-            .stats { grid-template-columns: 1fr; }
-        }
+        @media (max-width: 560px) { .service-grid { grid-template-columns: 1fr; } }
 
         .service {
             background: var(--bg-card);
@@ -233,29 +279,16 @@
 
         .service:hover { border-color: rgba(51, 255, 153, 0.15); }
 
-        .service-icon {
-            font-size: 1.4rem;
-            margin-bottom: 0.75rem;
-        }
-
-        .service-title {
-            font-weight: 700;
-            font-size: 0.95rem;
-            margin-bottom: 0.4rem;
-        }
-
-        .service-desc {
-            font-size: 0.82rem;
-            color: var(--text-dim);
-            line-height: 1.6;
-        }
+        .service-icon { font-size: 1.4rem; margin-bottom: 0.75rem; }
+        .service-title { font-weight: 700; font-size: 0.95rem; margin-bottom: 0.4rem; }
+        .service-desc { font-size: 0.82rem; color: var(--text-dim); line-height: 1.6; }
 
         /* ── CTA ── */
         .cta-section {
             margin: 5rem 0 4rem;
             text-align: center;
             opacity: 0;
-            animation: fadeIn 0.6s ease 0.65s forwards;
+            animation: fadeIn 0.6s ease 0.75s forwards;
         }
 
         .cta-heading {
@@ -271,14 +304,12 @@
             color: var(--text-mid);
             font-weight: 300;
             margin-bottom: 2rem;
+            max-width: 480px;
+            margin-left: auto;
+            margin-right: auto;
         }
 
-        .cta-buttons {
-            display: flex;
-            gap: 1rem;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
+        .cta-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
 
         .btn {
             display: inline-flex;
@@ -322,7 +353,7 @@
             text-align: center;
             border-top: 1px solid var(--border);
             opacity: 0;
-            animation: fadeIn 0.6s ease 0.8s forwards;
+            animation: fadeIn 0.6s ease 0.9s forwards;
         }
 
         .footer-brand {
@@ -333,21 +364,11 @@
             margin-bottom: 0.5rem;
         }
 
-        .footer-brand a {
-            color: var(--text-mid);
-            text-decoration: none;
-            transition: color 0.2s;
-        }
-
+        .footer-brand a { color: var(--text-mid); text-decoration: none; transition: color 0.2s; }
         .footer-brand a:hover { color: var(--text); }
 
-        .footer-copy {
-            font-family: var(--mono);
-            font-size: 0.65rem;
-            color: var(--text-dim);
-        }
+        .footer-copy { font-family: var(--mono); font-size: 0.65rem; color: var(--text-dim); }
 
-        /* ── Animations ── */
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(16px); }
             to { opacity: 1; transform: translateY(0); }
@@ -363,90 +384,127 @@
 
     <div class="wrapper">
 
-        <!-- ── Hero ── -->
         <section class="hero">
             <div class="hero-tag">
                 <span class="pulse"></span>
-                This is your sign
+                Microsoft 365 Backup
             </div>
             <h1>For f*ck's sake,<br><span class="accent">have a backup.</span></h1>
             <p class="hero-sub">
-                Ransomware doesn't care about your deadline. Hardware fails without warning. That "it won't happen to me" attitude? It's already happened to someone exactly like you.
+                Microsoft 365 does not back up your data. That's not our opinion — it's theirs. Your emails, files, SharePoint sites, and Teams data are your responsibility. Not Microsoft's.
             </p>
         </section>
 
-        <!-- ── Stats ── -->
-        <div class="stats">
-            <div class="stat">
-                <div class="stat-number">60%</div>
-                <div class="stat-label">of SMBs that lose data<br>shut down within 6 months</div>
-            </div>
-            <div class="stat">
-                <div class="stat-number">1 in 5</div>
-                <div class="stat-label">businesses experience<br>a data loss event yearly</div>
-            </div>
-            <div class="stat">
-                <div class="stat-number">$4.5M</div>
-                <div class="stat-label">average cost of<br>a data breach in 2024</div>
+        <div class="ms-quote">
+            <blockquote>
+                "We recommend that you regularly backup Your Content and Data that you store on the Services or store using Third-Party Apps and Services."
+            </blockquote>
+            <div class="source">
+                — Microsoft Services Agreement, Section 6b &nbsp;·&nbsp; <a href="https://www.microsoft.com/en-us/servicesagreement/" target="_blank" rel="noopener">Read it yourself</a>
             </div>
         </div>
 
-        <!-- ── Scenarios ── -->
+        <section class="retention">
+            <div class="section-head">What Microsoft actually keeps</div>
+            <p>
+                Microsoft's Shared Responsibility Model is clear: they keep the platform running, you protect your data. The built-in retention features are short-term safety nets — not backup. Here's what the defaults look like:
+            </p>
+            <div class="retention-grid">
+                <div class="retention-row header">
+                    <div class="retention-cell">Service</div>
+                    <div class="retention-cell">Default retention</div>
+                    <div class="retention-cell">After that</div>
+                </div>
+                <div class="retention-row">
+                    <div class="retention-cell">Exchange Online (deleted items)</div>
+                    <div class="retention-cell">14–30 days</div>
+                    <div class="retention-cell warning">Permanently gone</div>
+                </div>
+                <div class="retention-row">
+                    <div class="retention-cell">OneDrive / SharePoint (recycle bin)</div>
+                    <div class="retention-cell">93 days</div>
+                    <div class="retention-cell warning">Permanently gone</div>
+                </div>
+                <div class="retention-row">
+                    <div class="retention-cell">Departed user mailbox</div>
+                    <div class="retention-cell">30 days after licence removed</div>
+                    <div class="retention-cell warning">Permanently gone</div>
+                </div>
+                <div class="retention-row">
+                    <div class="retention-cell">Departed user OneDrive</div>
+                    <div class="retention-cell">30 days (default)</div>
+                    <div class="retention-cell warning">Permanently gone</div>
+                </div>
+                <div class="retention-row">
+                    <div class="retention-cell">Teams conversations</div>
+                    <div class="retention-cell">User-deleted: not recoverable</div>
+                    <div class="retention-cell warning">Already gone</div>
+                </div>
+            </div>
+        </section>
+
         <section class="scenarios">
-            <div class="section-head">Sound familiar?</div>
+            <div class="section-head">How it usually goes wrong</div>
             <div class="scenario-list">
                 <div class="scenario">
                     <span class="scenario-icon">💀</span>
-                    <p class="scenario-text"><strong>Ransomware hit your server.</strong> Files encrypted. Attackers want €50k in Bitcoin. Your last backup was… when exactly?</p>
+                    <p class="scenario-text"><strong>Ransomware encrypts your SharePoint via desktop sync.</strong> Encrypted files sync to the cloud and overwrite good versions. Version history might help — if you notice in time. After 93 days, you're out of options.</p>
                 </div>
                 <div class="scenario">
-                    <span class="scenario-icon">🔥</span>
-                    <p class="scenario-text"><strong>Someone deleted the shared drive.</strong> 4 years of client files, proposals, and contracts. Gone. "I thought IT had backups."</p>
-                </div>
-                <div class="scenario">
-                    <span class="scenario-icon">☠️</span>
-                    <p class="scenario-text"><strong>The laptop was stolen.</strong> No device encryption. No cloud sync. The only copy of everything was on that machine.</p>
+                    <span class="scenario-icon">🚪</span>
+                    <p class="scenario-text"><strong>An employee leaves. IT removes the licence.</strong> 30 days later, their mailbox and OneDrive are permanently purged. That project history, those client emails — gone forever.</p>
                 </div>
                 <div class="scenario">
                     <span class="scenario-icon">🤦</span>
-                    <p class="scenario-text"><strong>Microsoft 365 doesn't back itself up.</strong> Deleted emails, wiped OneDrive files, corrupted SharePoint sites — Microsoft's retention policies are not a backup strategy.</p>
+                    <p class="scenario-text"><strong>Someone deletes a SharePoint document library.</strong> Years of files. Nobody notices for 4 months. The 93-day recycle bin window closed quietly weeks ago.</p>
+                </div>
+                <div class="scenario">
+                    <span class="scenario-icon">⚙️</span>
+                    <p class="scenario-text"><strong>A misconfigured retention policy purges data early.</strong> Microsoft 365 retention policies are powerful but complex. One wrong setting and compliant data vanishes — usually discovered during an audit.</p>
+                </div>
+                <div class="scenario">
+                    <span class="scenario-icon">🔥</span>
+                    <p class="scenario-text"><strong>Compromised admin credentials wipe mailboxes.</strong> A phished global admin can do catastrophic damage. Without an independent backup, there's no recovery path.</p>
                 </div>
             </div>
         </section>
 
-        <!-- ── Services ── -->
-        <section class="services">
-            <div class="section-head">We fix this</div>
+        <section class="coverage">
+            <div class="section-head">What we protect</div>
+            <p class="coverage-intro">
+                Automated, encrypted, third-party backup of your entire Microsoft 365 environment — exactly as Microsoft recommends. Stored independently. Recoverable whenever you need it.
+            </p>
             <div class="service-grid">
                 <div class="service">
-                    <div class="service-icon">☁️</div>
-                    <div class="service-title">Microsoft 365 Backup</div>
-                    <p class="service-desc">Full protection for Exchange, OneDrive, SharePoint, and Teams. Automated. Encrypted. Recoverable.</p>
+                    <div class="service-icon">📧</div>
+                    <div class="service-title">Exchange Online</div>
+                    <p class="service-desc">Every mailbox, every email, every attachment. Point-in-time recovery down to individual items.</p>
                 </div>
                 <div class="service">
-                    <div class="service-icon">🖥️</div>
-                    <div class="service-title">Server & Endpoint Backup</div>
-                    <p class="service-desc">On-prem servers, laptops, workstations — image-level and file-level backup with offsite replication.</p>
+                    <div class="service-icon">📁</div>
+                    <div class="service-title">OneDrive for Business</div>
+                    <p class="service-desc">Full file backup with version history. Restore individual files or entire user accounts.</p>
                 </div>
                 <div class="service">
-                    <div class="service-icon">🔐</div>
-                    <div class="service-title">Disaster Recovery</div>
-                    <p class="service-desc">Tested recovery plans with defined RTOs and RPOs. Not just backup — actual recovery you can rely on.</p>
+                    <div class="service-icon">🏗️</div>
+                    <div class="service-title">SharePoint Online</div>
+                    <p class="service-desc">Sites, document libraries, lists, and metadata. Granular or full-site recovery.</p>
                 </div>
                 <div class="service">
-                    <div class="service-icon">📊</div>
-                    <div class="service-title">Backup Monitoring</div>
-                    <p class="service-desc">24/7 monitoring, alerting, and reporting. We know if a backup fails before you do.</p>
+                    <div class="service-icon">💬</div>
+                    <div class="service-title">Microsoft Teams</div>
+                    <p class="service-desc">Channel conversations, files, and team settings. The data Microsoft makes hardest to recover natively.</p>
                 </div>
             </div>
         </section>
 
-        <!-- ── CTA ── -->
         <section class="cta-section">
-            <div class="cta-heading">Stop gambling with your data.</div>
-            <p class="cta-sub">Get a free backup audit. We'll tell you exactly where you're exposed.</p>
+            <div class="cta-heading">Stop assuming you're covered.</div>
+            <p class="cta-sub">
+                Get a free Microsoft 365 backup audit. We'll show you exactly what's protected, what isn't, and what's one bad day away from being gone forever.
+            </p>
             <div class="cta-buttons">
-                <a href="mailto:garrett@247tech.cloud?subject=Backup%20Audit%20Request" class="btn btn-primary">Get a Free Audit</a>
+                <a href="mailto:garrett@247tech.cloud?subject=M365%20Backup%20Audit%20Request" class="btn btn-primary">Get a Free Audit</a>
                 <a href="https://247tech.cloud" class="btn btn-secondary" target="_blank" rel="noopener">Visit 247Tech.cloud</a>
             </div>
         </section>
